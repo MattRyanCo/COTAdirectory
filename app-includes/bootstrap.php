@@ -45,3 +45,4 @@ if ( ! in_array( $current_page, $auth_exempt_pages ) && COTA_Member_Auth::is_aut
 
 require_once $cota_app_settings->COTA_APP_INCLUDES . 'headers.php';
 require_once $cota_app_settings->COTA_APP_INCLUDES . 'helper-functions.php';
+require_once $cota_app_settings->COTA_APP_INCLUDES . 'activity-log-functions.php';

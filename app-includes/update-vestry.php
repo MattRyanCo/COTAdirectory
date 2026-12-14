@@ -57,11 +57,16 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
 			if ( -1 === $row['id'] ) {
 				$stmt = $connect->prepare( 'INSERT INTO vestry (member_id, class, vrole, liaison) VALUES (?, ?, ?, ?)' );
 				$stmt->bind_param( 'isss', $row['member_id'], $row['class'], $row['vrole'], $row['liaison'] );
+				$log_action = 'add';
 			} else {
 				$stmt = $connect->prepare( 'UPDATE vestry SET member_id = ?, class = ?, vrole = ?, liaison = ? WHERE id = ?' );
 				$stmt->bind_param( 'isssi', $row['member_id'], $row['class'], $row['vrole'], $row['liaison'], $row['id'] );
+				$log_action = 'modify';
 			}
-			$stmt->execute();
+			// affected_rows is 0 for an update that changed nothing.
+			if ( $stmt->execute() && $stmt->affected_rows > 0 ) {
+				cota_activity_log( $log_action, 'vestry', $row['full_name'] );
+			}
 			$stmt->close();
 		}
 		$updated = true;

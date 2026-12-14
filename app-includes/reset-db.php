@@ -182,6 +182,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' ) {
 		// Run the CREATE once: running it twice throws "Table 'members' already exists" on PHP 8.1+.
 		if ( $cota_db->query( $createMembersTableSQL ) === true ) {
 			write_success_notice( "Database table 'Members' has been reset successfully!" );
+			cota_activity_log( 'reset', 'database', 'All families, members, vestry, staff and leadership deleted' );
 			write_success_notice( 'Database tables have been reset successfully!' );
 		} else {
 			echo "<p style='color: red;'>Error recreating members table: " . $cota_db->conn->error . '</p>';

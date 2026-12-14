@@ -320,6 +320,11 @@ if ( $_SERVER['REQUEST_METHOD'] == 'POST' && isset( $_FILES['csv_file'] ) ) {
 		$summary['members'],
 		1 === $summary['members'] ? 'member' : 'members'
 	);
+	cota_activity_log(
+		'import',
+		'directory',
+		sprintf( '%s: %d families, %d members added', $file_name, $summary['families'], $summary['members'] )
+	);
 	if ( empty( $summary['skipped'] ) ) {
 		write_success_notice( $message );
 	} else {
