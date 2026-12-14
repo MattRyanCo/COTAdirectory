@@ -58,4 +58,4 @@ jobs:
             # Remove the unpacked release folder and the zip
             rm -rf COTAdirectory-${{ steps.tag.outputs.tag }}
             rm -f cotadirectory.zip phpinfo.php
-            rm -rf .github .vscode deploy .env.example *.md
+            rm -rf .github .vscode
