@@ -36,7 +36,7 @@ jobs:
           key: ${{ secrets.MYSERVER_SSH_KEY }}
           port: 22
           source: cotadirectory.zip
-          target: /root/www/cotadirectory
+          target: /home/u29-kcngrlmdnknb/www/matthewr254.sg-host.com/public_html
 
       - name: Unpack and set permissions on server
         uses: appleboy/ssh-action@master
@@ -46,7 +46,7 @@ jobs:
           key: ${{ secrets.MYSERVER_SSH_KEY }}
           port: 22
           script: |
-            #cd /root/www/cotadirectory
+            cd /home/u29-kcngrlmdnknb/www/matthewr254.sg-host.com/public_html
             unzip -o cotadirectory.zip
             # Set permissions for all unzipped files and directories
             chown -R www-data:www-data COTAdirectory-${{ steps.tag.outputs.tag }}
