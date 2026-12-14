@@ -31,20 +31,20 @@ jobs:
       - name: Upload files to Server via SFTP
         uses: appleboy/scp-action@master
         with:
-          host: ${{ secrets.MYSERVER_HOST }}
-          username: ${{ secrets.MYSERVER_USERNAME }}
-          key: ${{ secrets.MYSERVER_SSH_KEY }}
-          port: 22
+          host: ${{ secrets.SG_SSH_HOST }}
+          username: ${{ secrets.SG_SSH_USERNAME }}
+          key: ${{ secrets.SG_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SG_SSH_PORT }}
           source: cotadirectory.zip
           target: /home/u29-kcngrlmdnknb/www/matthewr254.sg-host.com/public_html
 
       - name: Unpack and set permissions on server
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ secrets.MYSERVER_HOST }}
-          username: ${{ secrets.MYSERVER_USERNAME }}
-          key: ${{ secrets.MYSERVER_SSH_KEY }}
-          port: 22
+          host: ${{ secrets.SG_SSH_HOST }}
+          username: ${{ secrets.SG_SSH_USERNAME }}
+          key: ${{ secrets.SG_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SG_SSH_PORT }}
           script: |
             cd /home/u29-kcngrlmdnknb/www/matthewr254.sg-host.com/public_html
             unzip -o cotadirectory.zip
