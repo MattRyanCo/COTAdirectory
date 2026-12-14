@@ -48,15 +48,13 @@ jobs:
           port: ${{ secrets.SG_SSH_PORT }}
           passphrase: ${{ secrets.SG_SSH_PASSPHRASE }}
           script: |
+            set -e
             cd /home/u29-kcngrlmdnknb/www/matthewr254.sg-host.com/public_html
-            unzip -o cotadirectory.zip
-            # Set permissions for all unzipped files and directories
+            rm -rf COTAdirectory-${{ steps.tag.outputs.tag }}
+            unzip -oq cotadirectory.zip
             chown -R u29-kcngrlmdnknb:u29-kcngrlmdnknb COTAdirectory-${{ steps.tag.outputs.tag }}
-            # Copy contents from cotadirectory-${{ steps.tag.outputs.tag }} to current directory.
-            # "/." (not "/*") so hidden files are copied too - the .htaccess security rules must be deployed.
-            cp -rf COTAdirectory-${{ steps.tag.outputs.tag }}/. .
-            # Clean up: the unpacked release folder sits inside the website, so remove it.
-            #rm -rf COTAdirectory-${{ steps.tag.outputs.tag }}
-            # Files removed from the app that copying doesn't delete (exposes server configuration).
-            rm -f phpinfo.php
-            #rm cotadirectory.zip
+            # Copy normal and hidden files (.htaccess etc.) into the site root
+            cp -rf COTAdirectory-${{ steps.tag.outputs.tag }}/* COTAdirectory-${{ steps.tag.outputs.tag }}/.[!.]* .
+            # Remove the unpacked release folder and the zip
+            rm -rf COTAdirectory-${{ steps.tag.outputs.tag }}
+            rm -f cotadirectory.zip phpinfo.php
