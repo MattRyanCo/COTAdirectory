@@ -2,7 +2,7 @@
 /**
  * App Name:    Family Directory Management
  * Description: A simple family directory management system.
- * Version:     4.2.0
+ * Version:     4.3.0
  * 
  * @package     FamilyDirectory
  * @author      Matt Ryan

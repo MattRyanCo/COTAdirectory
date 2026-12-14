@@ -21,6 +21,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["family_id"])) {
 
     // Save the family and all members as one transaction, so a database error
     // (e.g. a value too long for its column) never leaves a half-saved family.
+    // Name before the change, so a renamed family is logged as "Old -> New".
+    $old_familyname = '';
+    $stmt = $connect->prepare("SELECT familyname FROM families WHERE id=?");
+    $stmt->bind_param("i", $family_id);
+    $stmt->execute();
+    $stmt->bind_result($old_familyname);
+    $stmt->fetch();
+    $stmt->close();
+
+    // Activity log lines, written only once the transaction is committed.
+    $log_entries = array();
+
     $connect->begin_transaction();
     try {
 
@@ -28,6 +40,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["family_id"])) {
     $stmt = $connect->prepare("UPDATE families SET familyname=?, address=?, address2=?, address3=?, city=?, state=?, zip=?, homephone=? WHERE id=?");
     $stmt->bind_param("ssssssssi", $familyname, $address, $address2, $address3, $city, $state, $zip, $homephone, $family_id);
     $stmt->execute();
+    // affected_rows is 0 when nothing actually changed.
+    if ($stmt->affected_rows > 0) {
+        $logged_name = ($old_familyname !== '' && $old_familyname !== $familyname) ? $old_familyname . ' -> ' . $familyname : $familyname;
+        $log_entries[] = array('modify', 'family', $logged_name);
+    }
     $stmt->close();
 
     // Update each member
@@ -68,6 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["family_id"])) {
             $stmt->bind_param("isssssss", $family_id, $fname, $lname, $cell, $email, $bday, $bap, $anniv );
             $stmt->execute();
             $stmt->close();
+            $log_entries[] = array('add', 'member', cota_activity_log_member_name($fname, $lname, $familyname));
         } else {
             $fname = trim($first_names[$i]);
             $lname = trim($last_names[$i]);
@@ -85,11 +103,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["family_id"])) {
             $stmt = $connect->prepare("UPDATE members SET first_name=?, last_name=?, cell_phone=?, email=?, birthday=?, baptism=?, anniversary=? WHERE id=? AND family_id=?");
             $stmt->bind_param("sssssssii", $fname, $lname, $cell, $email, $bday, $bap, $anniv, $m_id, $family_id);
             $stmt->execute();
+            if ($stmt->affected_rows > 0) {
+                $log_entries[] = array('modify', 'member', cota_activity_log_member_name($fname, $lname, $familyname));
+            }
             $stmt->close();
         }
     }
 
     $connect->commit();
+    foreach ($log_entries as $entry) {
+        cota_activity_log($entry[0], $entry[1], $entry[2]);
+    }
     } catch ( mysqli_sql_exception $e ) {
         $connect->rollback();
         cota_log_error( 'Family update failed (family_id ' . $family_id . '): ' . $e->getMessage() );

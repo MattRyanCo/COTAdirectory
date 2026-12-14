@@ -24,6 +24,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' ) {
 	if ( $stmt->execute() ) {
 		$family_id = $stmt->insert_id;
 		$stmt->close();
+		cota_activity_log( 'add', 'family', $familyname );
 
 		// Insert members with validation
 		$first_names = $_POST['members']['first_name'];
@@ -50,7 +51,9 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' ) {
 			if ( ! empty( $first_name ) ) {
 				$stmt = $connect->prepare( 'INSERT INTO members (family_id, first_name, last_name, cell_phone, email, birthday, baptism, anniversary) VALUES (?, ?, ?, ?, ?, ?, ?, ?)' );
 				$stmt->bind_param( 'isssssss', $family_id, $first_name, $last_name, $cell_phone, $email, $birthday, $baptism, $anniversary );
-				$stmt->execute();
+				if ( $stmt->execute() ) {
+					cota_activity_log( 'add', 'member', cota_activity_log_member_name( $first_name, $last_name, $familyname ) );
+				}
 				// Store results immediately
 				$stmt->store_result();
 				cota_log_error( 'SQL Status (execute): ' . $stmt->error );
