@@ -49,7 +49,7 @@ jobs:
             cd /home/u29-kcngrlmdnknb/www/matthewr254.sg-host.com/public_html
             unzip -o cotadirectory.zip
             # Set permissions for all unzipped files and directories
-            chown -R www-data:www-data COTAdirectory-${{ steps.tag.outputs.tag }}
+            chown -R u29-kcngrlmdnknb:u29-kcngrlmdnknb COTAdirectory-${{ steps.tag.outputs.tag }}
             # Copy contents from cotadirectory-${{ steps.tag.outputs.tag }} to current directory.
             # "/." (not "/*") so hidden files are copied too - the .htaccess security rules must be deployed.
             cp -rf COTAdirectory-${{ steps.tag.outputs.tag }}/. .
