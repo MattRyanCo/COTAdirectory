@@ -35,6 +35,7 @@ jobs:
           username: ${{ secrets.SG_SSH_USERNAME }}
           key: ${{ secrets.SG_SSH_PRIVATE_KEY }}
           port: ${{ secrets.SG_SSH_PORT }}
+          passphrase: ${{ secrets.SG_SSH_PASSPHRASE }}
           source: cotadirectory.zip
           target: /home/u29-kcngrlmdnknb/www/matthewr254.sg-host.com/public_html
 
@@ -45,6 +46,7 @@ jobs:
           username: ${{ secrets.SG_SSH_USERNAME }}
           key: ${{ secrets.SG_SSH_PRIVATE_KEY }}
           port: ${{ secrets.SG_SSH_PORT }}
+          passphrase: ${{ secrets.SG_SSH_PASSPHRASE }}
           script: |
             cd /home/u29-kcngrlmdnknb/www/matthewr254.sg-host.com/public_html
             unzip -o cotadirectory.zip
