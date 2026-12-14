@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.3.1] - 2026-12-14
+#### Added
+- New deployment workflow to auto deploy to SiteGround. 
+
+#### Removed
+- Extraneous style.css file in root. 
+
 ## [4.3.0] - 2026-12-14
 #### Added
 - Activity log: one line in `downloads/activity-log.csv` for each change to the database (add, modify or delete of a family, member or vestry entry; CSV imports; database resets), with the date and time, action, target, name affected, signed-in user and IP address. The file is created when the first change is logged. Times are US Eastern; set `ACTIVITY_LOG_TIMEZONE` in `.env` to change this.
