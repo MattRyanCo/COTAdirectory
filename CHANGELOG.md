@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.4.0] - 2026-12-15
+#### Added
+- Upcoming Anniversaries: enter any starting date, past or future, to see the week beginning on that date if it is a Sunday, or on the following Sunday if not. The page still opens on the next upcoming Sunday, and "Reset to upcoming week" returns to it.
+
+#### Changed
+- Upcoming Anniversaries lists are sorted by date, and the week label includes the year.
+
 ## [4.3.2] - 2026-12-14
 #### Fixed
 - Issue with latest deployment workflow. 
